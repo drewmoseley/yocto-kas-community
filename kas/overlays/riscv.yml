@@ -13,4 +13,19 @@ repos:
       milkv-duo-dev-kernel:
         repo: this
         path: kas/patches/meta-riscv-milkv-duo-dev.patch
+      milkv-duo-loadaddr:
+        repo: this
+        path: kas/patches/meta-riscv-milkv-duo-loadaddr.patch
+      milkv-duo-kernel-trim:
+        repo: this
+        path: kas/patches/meta-riscv-milkv-duo-kernel-trim.patch
+      milkv-duo-journald:
+        repo: this
+        path: kas/patches/meta-riscv-milkv-duo-journald.patch
 
+
+# The vendor 5.10 kernel (linux-milkv-duo-dev) has no cgroups, namespaces or epoll,
+# so systemd cannot start.  Use the mainline recipe from meta-riscv instead.
+local_conf_header:
+  milkv-duo-kernel: |
+    PREFERRED_PROVIDER_virtual/kernel:milkv-duo = "linux-milkv-duo"

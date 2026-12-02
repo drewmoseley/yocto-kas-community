@@ -1,0 +1,26 @@
+diff --git a/recipes-bsp/u-boot/files/uEnv-milkv-duo.txt b/recipes-bsp/u-boot/files/uEnv-milkv-duo.txt
+index 4eae263..631a0dc 100644
+--- a/recipes-bsp/u-boot/files/uEnv-milkv-duo.txt
++++ b/recipes-bsp/u-boot/files/uEnv-milkv-duo.txt
+@@ -7,7 +7,7 @@ setbootargs=setenv bootargs ${root} console=${consoledev},${baudrate} ${optargs}
+ fdt=default.dtb
+ kernel=uImage.fit
+ 
+-loadaddr=0x81400000
++loadaddr=0x82000000
+ fdtaddr=0x83000000
+ 
+ loadfdt=fatload mmc 0 ${fdtaddr} ${fdt}
+diff --git a/recipes-bsp/u-boot/files/uboot-milkv-duo.env b/recipes-bsp/u-boot/files/uboot-milkv-duo.env
+index f938d80..cf9155b 100644
+--- a/recipes-bsp/u-boot/files/uboot-milkv-duo.env
++++ b/recipes-bsp/u-boot/files/uboot-milkv-duo.env
+@@ -16,7 +16,7 @@ fdt=default.dtb
+ kernel=uImage.fit
+ 
+ # The kernel load address.
+-loadaddr=0x81400000
++loadaddr=0x82000000
+ 
+ # The Flattened Descriptor Table load address.
+ fdtaddr=0x83000000
