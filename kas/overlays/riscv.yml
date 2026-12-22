@@ -28,12 +28,12 @@ repos:
 
 # The layer's lab network files hold secrets and live in ~/SyncThing/local on
 # Drew's hosts.  Builds here use placeholders from kas/files/local, and skip the
-# extra users, which also need those secrets.
+# dmoseley-dotfiles feature, which copies files from the build host's $HOME.
 env:
   KAS_COMMUNITY_DIR: ""
 
 local_conf_header:
   dmoseley-local-config: |
     INHERIT += "dmoseley-setup"
-    DMOSELEY_FEATURES:remove = "dmoseley-users"
+    DMOSELEY_FEATURES:remove = "dmoseley-dotfiles"
     FILESEXTRAPATHS:prepend = "${KAS_COMMUNITY_DIR}/kas/files/local:"
