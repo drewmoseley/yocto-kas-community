@@ -16,11 +16,24 @@ repos:
 
 
 
-  # Personal customizations.  The Milk-V Duo fixes (mainline kernel trim, U-Boot
-  # load address, journald cap) live here as milkv-duo-scoped bbappends in a
+  # Personal customizations.  meta-dmoseley-local-config applies its whole setup
+  # (dmoseley-setup class, networkd, lab wifi, kernel/U-Boot/journald tweaks)
+  # when it is present; the milkv-duo bits are machine-scoped bbappends in a
   # dynamic layer that is only active alongside meta-riscv.
   meta-dmoseley-local-config:
     url: https://github.com/drewmoseley/meta-dmoseley-local-config
     branch: wrynose
     layers:
       .:
+
+# The layer's lab network files hold secrets and live in ~/SyncThing/local on
+# Drew's hosts.  Builds here use placeholders from kas/files/local, and skip the
+# extra users, which also need those secrets.
+env:
+  KAS_COMMUNITY_DIR: ""
+
+local_conf_header:
+  dmoseley-local-config: |
+    INHERIT += "dmoseley-setup"
+    DMOSELEY_FEATURES:remove = "dmoseley-users"
+    FILESEXTRAPATHS:prepend = "${KAS_COMMUNITY_DIR}/kas/files/local:"
