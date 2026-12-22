@@ -4,6 +4,13 @@ header:
   version: 14
 
 repos:
+  # meta-dmoseley-local-config installs packages from meta-networking
+  # (traceroute, bind-utils) in every image; meta-networking needs meta-python.
+  meta-openembedded:
+    layers:
+      meta-python:
+      meta-networking:
+
   meta-riscv:
     url: https://github.com/riscv/meta-riscv
     branch: wrynose
