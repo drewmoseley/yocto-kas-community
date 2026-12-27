@@ -42,3 +42,10 @@ repos:
     url: https://git.openembedded.org/meta-openembedded
     layers:
       meta-oe:
+
+  # Home of the poky distro since the poky combo repository was deprecated.
+  # Distros that require conf/distro/poky.conf (dmoseley-distro) need it.
+  meta-yocto:
+    url: https://git.yoctoproject.org/meta-yocto
+    layers:
+      meta-poky:

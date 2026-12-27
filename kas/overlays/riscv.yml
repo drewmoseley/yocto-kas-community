@@ -3,6 +3,10 @@
 header:
   version: 14
 
+# dmoseley-distro (from meta-dmoseley-local-config) inherits dmoseley-setup and
+# builds on poky.conf from meta-yocto's meta-poky, which kas/base.yml adds.
+distro: dmoseley-distro
+
 repos:
   # meta-dmoseley-local-config installs packages from meta-networking
   # (traceroute, bind-utils) in every image; meta-networking needs meta-python.
@@ -24,7 +28,7 @@ repos:
 
 
   # Personal customizations.  meta-dmoseley-local-config applies its whole setup
-  # (dmoseley-setup class, networkd, lab wifi, kernel/U-Boot/journald tweaks)
+  # through its distro (dmoseley-setup class, networkd, lab wifi, kernel/U-Boot/journald tweaks)
   # when it is present; the milkv-duo bits are machine-scoped bbappends in a
   # dynamic layer that is only active alongside meta-riscv.
   meta-dmoseley-local-config:
@@ -41,6 +45,5 @@ env:
 
 local_conf_header:
   dmoseley-local-config: |
-    INHERIT += "dmoseley-setup"
     DMOSELEY_FEATURES:remove = "dmoseley-dotfiles"
     FILESEXTRAPATHS:prepend = "${KAS_COMMUNITY_DIR}/kas/files/local:"
