@@ -3,18 +3,7 @@
 header:
   version: 14
 
-# dmoseley-distro (from meta-dmoseley-local-config) inherits dmoseley-setup and
-# builds on poky.conf from meta-yocto's meta-poky, which kas/base.yml adds.
-distro: dmoseley-distro
-
 repos:
-  # meta-dmoseley-local-config installs packages from meta-networking
-  # (traceroute, bind-utils) in every image; meta-networking needs meta-python.
-  meta-openembedded:
-    layers:
-      meta-python:
-      meta-networking:
-
   meta-riscv:
     url: https://github.com/riscv/meta-riscv
     branch: wrynose
@@ -25,25 +14,3 @@ repos:
         repo: this
         path: kas/patches/meta-riscv-milkv-duo-dev.patch
 
-
-
-  # Personal customizations.  meta-dmoseley-local-config applies its whole setup
-  # through its distro (dmoseley-setup class, networkd, lab wifi, kernel/U-Boot/journald tweaks)
-  # when it is present; the milkv-duo bits are machine-scoped bbappends in a
-  # dynamic layer that is only active alongside meta-riscv.
-  meta-dmoseley-local-config:
-    url: https://github.com/drewmoseley/meta-dmoseley-local-config
-    branch: wrynose
-    layers:
-      .:
-
-# The layer's lab network files hold secrets and live in ~/SyncThing/local on
-# Drew's hosts.  Builds here use placeholders from kas/files/local, and skip the
-# dmoseley-dotfiles feature, which copies files from the build host's $HOME.
-env:
-  KAS_COMMUNITY_DIR: ""
-
-local_conf_header:
-  dmoseley-local-config: |
-    DMOSELEY_FEATURES:remove = "dmoseley-dotfiles"
-    FILESEXTRAPATHS:prepend = "${KAS_COMMUNITY_DIR}/kas/files/local:"

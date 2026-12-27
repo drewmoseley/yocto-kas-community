@@ -4,13 +4,14 @@ header:
 
 # MACHINE is overridden per target with the KAS_MACHINE environment variable.
 machine: qemux86-64
-distro: nodistro
+distro: dmoseley-distro
 target: core-image-full-cmdline
 
 # Host-specific cache locations come from the environment (see local.env.example);
 # nothing host-specific is committed here.
 env:
   DL_DIR: ""
+  KAS_COMMUNITY_DIR: ""
   SSTATE_DIR: ""
   # Always exported by build.sh. Empty here means: when running kas directly,
   # set both yourself (empty values reach bitbake as empty).
@@ -22,6 +23,12 @@ env:
 local_conf_header:
   hashserv: |
     BB_HASHSERVE_DB_DIR = "${SSTATE_DIR}"
+  # The layer's lab network files hold secrets and live in ~/SyncThing/local on
+  # Drew's hosts.  Builds here use placeholders from kas/files/local, and skip
+  # the dmoseley-dotfiles feature, which copies files from the build host's $HOME.
+  dmoseley-local-config: |
+    DMOSELEY_FEATURES:remove = "dmoseley-dotfiles"
+    FILESEXTRAPATHS:prepend = "${KAS_COMMUNITY_DIR}/kas/files/local:"
 
 repos:
   this:
@@ -42,6 +49,12 @@ repos:
     url: https://git.openembedded.org/meta-openembedded
     layers:
       meta-oe:
+      # meta-dmoseley-local-config installs packages from meta-networking
+      # (traceroute, bind-utils) in every image; meta-virtualization needs
+      # meta-filesystems and meta-python as well.
+      meta-python:
+      meta-networking:
+      meta-filesystems:
 
   # Home of the poky distro since the poky combo repository was deprecated.
   # Distros that require conf/distro/poky.conf (dmoseley-distro) need it.
@@ -49,3 +62,17 @@ repos:
     url: https://git.yoctoproject.org/meta-yocto
     layers:
       meta-poky:
+
+  # docker, which the dmoseley layer installs in every image except the milkv-duo.
+  meta-virtualization:
+    url: https://git.yoctoproject.org/meta-virtualization
+    layers:
+      .:
+
+  # Personal customizations.  The layer applies its whole setup through its
+  # distro, dmoseley-distro (dmoseley-setup class, networkd, lab wifi,
+  # kernel/U-Boot/journald tweaks).  Machine-specific parts are bbappends.
+  meta-dmoseley-local-config:
+    url: https://github.com/drewmoseley/meta-dmoseley-local-config
+    layers:
+      .:

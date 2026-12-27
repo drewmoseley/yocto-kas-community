@@ -21,3 +21,9 @@ repos:
 
   meta-yocto:
     branch: wrynose
+
+  meta-virtualization:
+    branch: wrynose
+
+  meta-dmoseley-local-config:
+    branch: wrynose
