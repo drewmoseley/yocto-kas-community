@@ -1,6 +1,6 @@
 # Community Yocto Test Builds
 
-Kas configuration for building upstream Yocto (poky and community layers) at a given release, to check that it builds and boots.
+Kas configuration for building upstream Yocto (OpenEmbedded-Core, meta-openembedded, meta-poky and community BSP layers) at a given release, plus the `meta-dmoseley-local-config` layer and its `dmoseley-distro`, to check that the result builds and boots.
 
 ## Language
 

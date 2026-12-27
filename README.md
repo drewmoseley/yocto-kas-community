@@ -3,7 +3,8 @@
 Kas configuration for community Yocto test builds. For a given **release** (currently
 wrynose) it builds a list of **targets** from upstream poky-style layers (OpenEmbedded-Core,
 meta-openembedded and community BSP layers) to check that they build, and boot-tests the
-QEMU targets. It replaces the old `repo` + `yocto-manifest` workflow.
+QEMU targets. Every build also includes the `meta-dmoseley-local-config` layer and its
+`dmoseley-distro`. It replaces the old `repo` + `yocto-manifest` workflow.
 
 Checkouts and build output are not in this repo. They live under a work directory you
 configure per host.
