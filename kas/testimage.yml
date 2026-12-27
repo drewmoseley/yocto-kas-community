@@ -9,6 +9,8 @@ local_conf_header:
   testimage: |
     IMAGE_CLASSES += "testimage"
     EXTRA_IMAGE_FEATURES += "allow-empty-password empty-root-password allow-root-login"
+    # The test logs in as root with no password; the layer's users feature would set one.
+    DMOSELEY_FEATURES:remove = "dmoseley-users"
     TEST_TARGET = "qemu"
     TEST_SUITES = "ping ssh"
     TEST_RUNQEMUPARAMS = "slirp nographic"
