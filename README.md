@@ -56,6 +56,11 @@ tests/                   tests for the driver and a check that the kas files res
    | `SSTATE_DIR` | Shared sstate cache (also holds the hash equivalence database) |
    | `WORK_ROOT` | Per-release work directories are created under this |
 
+   Optional: `LOCAL_FILES_DIR` points at a directory of real lab files (for example
+   `wpa_supplicant-dmoseley-lab.conf`). `build.sh` then adds `kas/local-files.yml`, which puts that
+   directory ahead of the placeholders in `kas/files/local`, so the image gets your real wifi
+   credentials. Such an image holds secrets: do not publish it.
+
    Optional: `BB_NUMBER_THREADS` and `PARALLEL_MAKE` cap build parallelism. Both default to
    the CPU count. Cap them on a host with unstable memory, for example
    `BB_NUMBER_THREADS=12` and `PARALLEL_MAKE=-j8`.

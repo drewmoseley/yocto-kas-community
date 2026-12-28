@@ -27,7 +27,7 @@ BB_NUMBER_THREADS="${BB_NUMBER_THREADS:-$(nproc)}"
 PARALLEL_MAKE="${PARALLEL_MAKE:--j$(nproc)}"
 
 KAS_COMMUNITY_DIR="$here"
-export DL_DIR SSTATE_DIR BB_NUMBER_THREADS PARALLEL_MAKE KAS_COMMUNITY_DIR
+export DL_DIR SSTATE_DIR LOCAL_FILES_DIR BB_NUMBER_THREADS PARALLEL_MAKE KAS_COMMUNITY_DIR
 export KAS_WORK_DIR="$WORK_ROOT/$release"
 logdir="$KAS_WORK_DIR/logs/$(date +%Y%m%d-%H%M%S)"
 mkdir -p "$logdir"
@@ -44,6 +44,8 @@ while read -r machine overlay _ <&3; do
     log="$logdir/$machine.log"
     # The image under test must be built with the testimage overlay (login features).
     case "$machine" in qemu*) cfg="$cfg:kas/testimage.yml";; esac
+    # Optional real lab files (wifi credentials etc.) instead of the placeholders.
+    [ -n "${LOCAL_FILES_DIR:-}" ] && cfg="$cfg:kas/local-files.yml"
     KAS_MACHINE="$machine" kas build "${update[@]}" "$cfg" 2>&1 | tee "$log"
     if [ "${PIPESTATUS[0]}" -ne 0 ]; then
         failed=1

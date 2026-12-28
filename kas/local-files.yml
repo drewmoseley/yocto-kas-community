@@ -1,0 +1,14 @@
+# Optional overlay, added by build.sh when LOCAL_FILES_DIR is set in local.env.
+# Puts that directory ahead of the placeholders in kas/files/local, so files of the same
+# name (the lab wifi and connman configs) come from the real copies and end up in the image.
+# The directory is only a path here; nothing secret is committed.  An image built with it
+# holds real credentials: do not publish it.
+header:
+  version: 14
+
+env:
+  LOCAL_FILES_DIR: ""
+
+local_conf_header:
+  dmoseley-local-files: |
+    FILESEXTRAPATHS:prepend = "${LOCAL_FILES_DIR}:"
