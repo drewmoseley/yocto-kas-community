@@ -1,4 +1,4 @@
-# TI and Beagle targets: adds meta-ti (meta-ti-bsp, meta-beagle) and meta-arm (+ toolchain),
+# TI and Beagle targets: adds meta-ti (meta-ti-bsp, meta-ti-extras, meta-beagle) and meta-arm (+ toolchain),
 # which meta-ti-bsp depends on. Only the driver adds this, for these targets.
 header:
   version: 14
@@ -16,4 +16,5 @@ repos:
     branch: wrynose
     layers:
       meta-ti-bsp:
+      meta-ti-extras:
       meta-beagle:
