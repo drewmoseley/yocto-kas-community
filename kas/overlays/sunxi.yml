@@ -1,6 +1,8 @@
 # Allwinner sunxi targets: adds meta-sunxi plus its dependencies meta-python
 # (meta-openembedded) and meta-arm. meta-sunxi has no wrynose branch, so this
 # intentionally tracks master; a kas patch adds wrynose to its layer compat.
+# Pinned to the last commit before bdce8c0 ("layer.conf: Migrate to new layer format"), which
+# bitbake 2.18 (wrynose) does not parse. Move the pin once meta-sunxi supports wrynose.
 header:
   version: 14
 
@@ -19,6 +21,7 @@ repos:
   meta-sunxi:
     url: https://github.com/linux-sunxi/meta-sunxi
     branch: master
+    commit: 284d042d3b8b4681fb251d90d6945f629057b5e2
     layers:
       .:
     patches:
